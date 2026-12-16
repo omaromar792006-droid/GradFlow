@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+gradflow.db
+*.db
+.venv/
+__pycache__/
+*.py[cod]
