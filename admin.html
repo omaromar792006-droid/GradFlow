@@ -1,0 +1,7 @@
+<h3>Coordinator page</h3><p>Welcome {{name}}</p><div class="card"><h3>Schedule defense (FR-5)</h3>
+<form method="post" action="/defense"><select name="project_id">{% for p in rows %}<option value="{{p.project_id}}">{{p.team_name}} — {{p.title}}</option>{% endfor %}</select>
+Date<input type="date" name="date" required>Time<input type="time" name="time" required>
+Room<input name="room" required><button>Save schedule</button></form></div>
+<div class="card"><h3>Current schedules</h3>{% for d in schedules %}
+<p>{{d.team_name}} — {{d.title}} — {{d.defense_date}} {{d.defense_time}} — {{d.location}}</p>
+<form method="post" action="/defense/{{d.defense_id}}/delete"><button class="danger">Cancel</button></form>{% else %}No schedules.{% endfor %}</div>

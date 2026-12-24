@@ -1,0 +1,19 @@
+<h3>Student page</h3><p>Welcome {{name}}</p>
+{% if not team %}<div class="card"><h3>Register team (FR-1)</h3><form method="post" action="/team">
+Team name<input name="team_name" required>
+<p>Enter 3 or 4 additional team members (leader is your account).</p>
+{% for i in range(1,5) %}Member {{i}} name<input name="n{{i}}">
+Member {{i}} email<input name="e{{i}}" type="email">{% endfor %}
+<button>Register team</button></form></div>{% else %}<div class="card"><b>Your team:</b> {{team.team_name}}</div>{% endif %}
+<div class="card"><h3>Project proposal (FR-2)</h3>
+{% if team %}<form method="post" action="/proposal"><input name="title" placeholder="Project title" required>
+<textarea name="description" placeholder="Description" required></textarea>
+<input name="domain" placeholder="Domain" required><button>Submit proposal</button></form>{% endif %}
+{% for p in projects %}<p><b>{{p.title}}</b> — {{p.status}}<br>{{p.description}}<br>Supervisor: {{p.supervisor or 'Not selected'}}</p>
+{% if p.status=='Pending' %}<form method="post" action="/proposal/{{p.project_id}}/edit">
+<input name="title" value="{{p.title}}" required><textarea name="description">{{p.description}}</textarea>
+<input name="domain" value="{{p.domain}}" required><button>Update proposal</button></form>
+<form method="post" action="/proposal/{{p.project_id}}/delete"><button class="danger">Delete proposal</button></form>{% endif %}
+{% if p.status in ['Pending','Supervisor Requested','Needs Revision'] %}<form method="post" action="/request/{{p.project_id}}">
+<select name="supervisor_id">{% for s in supervisors %}<option value="{{s.user_id}}">{{s.full_name}}</option>{% endfor %}</select>
+<button>Request supervisor (FR-3)</button></form>{% endif %}{% endfor %}</div>

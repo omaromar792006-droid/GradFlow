@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GradFlow</title><style>
+body{font-family:Arial;margin:0;background:#f4f6f8;color:#222}header{background:#25466b;color:white;padding:18px}
+main{max-width:850px;margin:24px auto;padding:0 14px}a{color:#24558a}nav a{color:white;margin-right:14px}
+.card{background:white;padding:16px;margin:14px 0;border-radius:8px;border:1px solid #ddd}
+input,select,textarea{display:block;width:100%;max-width:520px;padding:9px;margin:6px 0 12px;box-sizing:border-box}
+button{padding:9px 14px;background:#285b8f;color:white;border:0;border-radius:5px;cursor:pointer}
+.danger{background:#a33}table{width:100%;border-collapse:collapse;background:white}td,th{border:1px solid #ddd;padding:8px;text-align:left}
+.msg{background:#fff2c7;padding:10px;border-radius:5px;margin:10px 0}.small{color:#666;font-size:13px}
+</style></head><body><header><h2>GradFlow</h2><div>Graduation Project Management System</div>
+{% if session.get('user_id') %}<nav><a href="/">Home</a><a href="/logout">Logout</a></nav>{% endif %}</header>
+<main>{% for m in get_flashed_messages() %}<div class="msg">{{m}}</div>{% endfor %}{{body|safe}}</main></body></html>

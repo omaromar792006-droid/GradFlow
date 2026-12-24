@@ -1,0 +1,5 @@
+<h3>Supervisor page</h3><p>Welcome {{name}}</p><div class="card"><h3>Assigned proposals (FR-4)</h3>
+{% for p in rows %}<p><b>{{p.title}}</b> — {{p.team_name}} — {{p.status}}</p>
+<form method="post" action="/review/{{p.project_id}}"><select name="decision">
+<option>Approved</option><option>Rejected</option><option>Needs Revision</option></select>
+<input name="comment" placeholder="Comment (optional)"><button>Save decision</button></form>{% else %}No assigned proposals.{% endfor %}</div>
